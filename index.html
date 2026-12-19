@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>HARRY SCENTS</title>
+
+  <style>
+    #hs-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #050505;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    #hs-splash.hs-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hs-logo {
+      width: 108px;
+      height: 108px;
+      border: 1px solid #c5a66d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c5a66d;
+      font-family: Georgia, serif;
+      font-size: 48px;
+      font-weight: normal;
+      letter-spacing: -3px;
+    }
+
+    .hs-name {
+      margin-top: 22px;
+      color: #c5a66d;
+      font-family: Georgia, serif;
+      font-size: 19px;
+      letter-spacing: 4px;
+    }
+
+    .hs-loader {
+      width: 27px;
+      height: 27px;
+      margin-top: 65px;
+      border: 2px solid rgba(197, 166, 109, 0.18);
+      border-top-color: #c5a66d;
+      border-radius: 50%;
+      animation: hs-spin 0.9s linear infinite;
+    }
+
+    @keyframes hs-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hs-loader { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hs-splash">
+    <div class="hs-logo">HS</div>
+    <div class="hs-name">HARRY SCENTS</div>
+    <div class="hs-loader"></div>
+  </div>
+
+  <div id="app"></div>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('hs-splash');
+        if (splash) {
+          splash.classList.add('hs-hidden');
+          setTimeout(() => splash.remove(), 650);
+        }
+      },4000);
+    });
+  </script>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
