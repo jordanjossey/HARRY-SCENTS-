@@ -13,6 +13,13 @@
   <title>HARRY SCENTS</title>
 
   <style>
+    html.ios-home-screen,
+    html.ios-home-screen body {
+    background-color: #050505;
+    margin: 0;
+    min-height: 100%;
+}
+    
     #hs-splash {
       position: fixed;
       inset: 0;
@@ -70,7 +77,13 @@
     @media (prefers-reduced-motion: reduce) {
       .hs-loader { animation: none; }
     }
-  </style>
+    </style>
+
+  <script>
+    if (window.navigator.standalone === true) {
+      document.documentElement.classList.add('ios-home-screen');
+    }
+  </script>
 </head>
 
 <body>
