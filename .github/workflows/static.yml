@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       - name: Build Vite app
-        run: npm run build -- --base=/HARRY-SCENTS/
+        run: npm run build -- --base=/HARRY-SCENTS-/
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
