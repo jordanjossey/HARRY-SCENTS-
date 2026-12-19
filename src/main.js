@@ -22,7 +22,9 @@ document.querySelector('#app').innerHTML = `
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand" title="HARRY SCENTS">
-      <div class="brand-mark">HS</div>
+     <div class="brand-mark">
+ <img src="${import.meta.env.BASE_URL}harry-scents-logo.png" alt="HARRY SCENTS">
+</div>
     </div>
 
    <nav class="navigation">
